@@ -115,12 +115,12 @@ const Index = () => {
     },
     {
       year: "2025",
-      title: "Freelancing and Learning",
-      description: "Driven by the passion for Cloud and DevOps, I enjoy designing scalable cloud solutions, automating workflows, solving real-world problems and actively seeking out opportunities to collaborate on freelance projects that challenge me to learn and grow.",
+      title: "DevOps Engineer",
+      description: "After the program and some self studies, I transitioned into a DevOps Engineer role at Hexcode Technologies, where I apply my knowledge of cloud computing, automation, and continuous integration/continuous deployment (CI/CD) practices to streamline development workflows and enhance operational efficiency.",
       highlights: [
         "Designing scalable cloud solutions",
         "Automating workflows and solving real-world problems",
-        "Collaborating on challenging freelance projects"
+        "Collaborating on challenging projects"
       ]
     }
   ];
