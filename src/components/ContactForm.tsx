@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { AnimatedButton } from "./AnimatedButton";
+import { ContactVerification } from "./ContactVerification";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
@@ -8,7 +9,8 @@ import { Send, Mail, Phone } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { profile } from "@/lib/profile";
 
-const contactEndpoint = import.meta.env.VITE_CONTACT_ENDPOINT;
+const siteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY?.trim();
+const contactEndpoint = siteKey ? "/api/contact" : import.meta.env.VITE_CONTACT_ENDPOINT;
 
 export const ContactForm = () => {
   const [formData, setFormData] = useState({
@@ -17,10 +19,13 @@ export const ContactForm = () => {
     message: ""
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [token, setToken] = useState("");
+  const [challenge, setChallenge] = useState(0);
   const { toast } = useToast();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting || (siteKey && !token)) return;
 
     if (!contactEndpoint) {
       const subject = encodeURIComponent(`Portfolio inquiry from ${formData.name}`);
@@ -37,11 +42,24 @@ export const ContactForm = () => {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify(siteKey ? { ...formData, token } : formData),
+        signal: AbortSignal.timeout(35000),
       });
 
-      if (!response.ok) {
-        throw new Error("Failed to send message");
+      // A missing Pages Function can return the SPA's index.html with HTTP 200.
+      const result = siteKey ? await response.json() : null;
+      if (!response.ok || (siteKey && result?.ok !== true)) {
+        const reason = result?.error;
+        toast({
+          title: "Message not sent",
+          description: reason === "invalid"
+            ? "Check your name, email address and message."
+            : reason === "verification"
+              ? "Complete the new verification and try again."
+              : "The contact form is unavailable. Please email me directly.",
+          variant: "destructive",
+        });
+        return;
       }
 
       toast({
@@ -50,14 +68,18 @@ export const ContactForm = () => {
       });
 
       setFormData({ name: "", email: "", message: "" });
-    } catch (error) {
+    } catch {
       toast({
-        title: "Uh oh, something went wrong!",
-        description: "Please try again later or contact me directly.",
+        title: "Couldn't confirm delivery",
+        description: "Your message is still here. You can also email me directly.",
         variant: "destructive",
       });
-      console.error("Contact form error:", error);
     } finally {
+      if (siteKey) {
+        // Turnstile tokens can only be verified once.
+        setToken("");
+        setChallenge((value) => value + 1);
+      }
       setIsSubmitting(false);
     }
   };
@@ -102,6 +124,9 @@ export const ContactForm = () => {
               <Input
                 id="name"
                 name="name"
+                maxLength={100}
+                autoComplete="name"
+                disabled={isSubmitting}
                 value={formData.name}
                 onChange={handleChange}
                 required
@@ -118,6 +143,9 @@ export const ContactForm = () => {
                 id="email"
                 name="email"
                 type="email"
+                maxLength={254}
+                autoComplete="email"
+                disabled={isSubmitting}
                 value={formData.email}
                 onChange={handleChange}
                 required
@@ -134,6 +162,8 @@ export const ContactForm = () => {
             <Textarea
               id="message"
               name="message"
+              maxLength={4000}
+              disabled={isSubmitting}
               value={formData.message}
               onChange={handleChange}
               required
@@ -143,12 +173,14 @@ export const ContactForm = () => {
             />
           </div>
           
+          {siteKey && <ContactVerification key={challenge} siteKey={siteKey} onToken={setToken} />}
           {!contactEndpoint && (
             <p className="text-sm text-muted-foreground text-center">
               You can review and send your message in your email app.
             </p>
           )}
-          <AnimatedButton variant="hero" className="w-full" type="submit">
+          <AnimatedButton variant="hero" className="w-full" type="submit"
+                          disabled={isSubmitting || Boolean(siteKey && !token)}>
             <Send size={20} className={isSubmitting ? "animate-bounce" : ""} />
             {!contactEndpoint ? "Open Email App" : isSubmitting ? "Sending..." : "Send Message"}
           </AnimatedButton>
