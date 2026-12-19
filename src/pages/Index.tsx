@@ -291,7 +291,7 @@ const Index = () => {
       </section>
 
       {/* Contact Section */}
-      <section className="py-20 px-8">
+      <section className="py-20 px-4 sm:px-8">
         <div className="max-w-6xl mx-auto">
           <ScrollReveal direction="up">
             <ContactForm />

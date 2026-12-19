@@ -5,15 +5,13 @@ import { ReactNode } from "react";
 interface AnimatedButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   children: ReactNode;
   variant?: "hero" | "ghost";
-  onClick?: () => void;
-  className?: string;
 }
 
 export const AnimatedButton = ({ 
   children, 
   variant = "hero", 
-  onClick, 
-  className 
+  className,
+  ...buttonProps
 }: AnimatedButtonProps) => {
   const baseClasses = "relative overflow-hidden group transition-all duration-500 transform";
   
@@ -24,7 +22,7 @@ export const AnimatedButton = ({
 
   return (
     <Button
-      onClick={onClick}
+      {...buttonProps}
       className={cn(
         baseClasses,
         variantClasses[variant],

@@ -2,6 +2,7 @@ import { AnimatedButton } from "./AnimatedButton";
 import { SocialIcon } from "./SocialIcon";
 import { Github, Linkedin, Mail, Download, ExternalLink } from "lucide-react";
 import profilePhoto from "@/assets/profile-photo.jpg";
+import { contactEmail } from "@/lib/profile";
 
 export const ProfileSection = () => {
   return (
@@ -63,7 +64,7 @@ export const ProfileSection = () => {
           label="LinkedIn"
         />
         <SocialIcon
-          href="mailto:kyawsoe.thet27@gmail.com"
+          href={`mailto:${contactEmail}`}
           icon={<Mail size={24} />}
           label="Email"
         />
