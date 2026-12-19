@@ -4,8 +4,11 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Send, Mail } from "lucide-react";
+import { Send, Mail, Phone } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { profile } from "@/lib/profile";
+
+const contactEndpoint = import.meta.env.VITE_CONTACT_ENDPOINT;
 
 export const ContactForm = () => {
   const [formData, setFormData] = useState({
@@ -16,15 +19,20 @@ export const ContactForm = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
 
-  // ✅ Replace this with your actual Lambda endpoint
-  const lambdaUrl = "https://363lmbjugnd5a2gmb7ircjswwm0mkqbh.lambda-url.ap-southeast-2.on.aws/";
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (!contactEndpoint) {
+      const subject = encodeURIComponent(`Portfolio inquiry from ${formData.name}`);
+      const body = encodeURIComponent(`${formData.message}\r\n\r\n${formData.name}\r\n${formData.email}`);
+      window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {
-      const response = await fetch(lambdaUrl, {
+      const response = await fetch(contactEndpoint, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -72,9 +80,16 @@ export const ContactForm = () => {
             Get In Touch
           </CardTitle>
         </div>
-        <p className="text-muted-foreground">
-          Have a question or want to connect? Send me a message!
-        </p>
+        <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
+          <a href={`mailto:${profile.email}`} className="inline-flex items-center gap-2 hover:text-primary">
+            <Mail size={16} aria-hidden="true" />
+            {profile.email}
+          </a>
+          <a href={profile.phoneHref} className="inline-flex items-center gap-2 hover:text-primary">
+            <Phone size={16} aria-hidden="true" />
+            {profile.phone}
+          </a>
+        </div>
       </CardHeader>
       
       <CardContent>
@@ -124,18 +139,18 @@ export const ContactForm = () => {
               required
               rows={5}
               className="border-border/30 focus:border-primary/50 transition-colors duration-300 resize-none"
-              placeholder="Tell me about your project or just say hello..."
+              placeholder="Write your message here..."
             />
           </div>
           
-          <AnimatedButton 
-            variant="hero" 
-            className="w-full"
-            onClick={() => {}} // optional: can remove this line entirely
-            type="submit">
-          
+          {!contactEndpoint && (
+            <p className="text-sm text-muted-foreground text-center">
+              You can review and send your message in your email app.
+            </p>
+          )}
+          <AnimatedButton variant="hero" className="w-full" type="submit">
             <Send size={20} className={isSubmitting ? "animate-bounce" : ""} />
-            {isSubmitting ? "Sending..." : "Send Message"}
+            {!contactEndpoint ? "Open Email App" : isSubmitting ? "Sending..." : "Send Message"}
           </AnimatedButton>
         </form>
       </CardContent>

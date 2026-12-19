@@ -1,36 +1,20 @@
-![Hosting diagram](/public/portfolio-in-the-cloud.png)
+# Hnin Kabyar Lwin | Junior Network Engineer
 
+Hnin’s portfolio covers her work at Horizon Telecom International Company Limited, networking skills, education and languages. It uses React, TypeScript, Vite, Tailwind CSS and shadcn/ui.
 
+## Local development
 
-## This is the complete portfolio website
-
-**This project is built with:**
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-**Feel free to clone and customize it to fit your preferences.**
+From the project directory, run
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-#This command option <...> is optional. If you want a unique directory name to clone all the contents inside, use the <...> option.
-git clone https://github.com/ZenoOps/kst-portfolio.git < the directory you wish to create >  
-
-# Step 2: Navigate to the project directory.
-cd <Your cloned directory>
-
-# Step 3: Install the necessary dependencies.
-npm install
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+npm ci
 npm run dev
-
 ```
-## How can I deploy this project?
 
-[Read the doc ](https://docs.amplify.aws/react/start/)
+Run `npm run build` for a production build and `npm run preview` to preview it locally.
 
+## Contact and downloads
 
+The contact form opens a draft addressed to Hnin in the visitor’s email app. To enable direct submissions, set `VITE_CONTACT_ENDPOINT` at build time to an endpoint configured to deliver messages to Hnin. It must accept a JSON POST with `name`, `email` and `message` fields.
+
+The site serves `public/resume.pdf` and `public/profile-photo.jpg` publicly. Review the résumé’s contact and reference details before deploying.

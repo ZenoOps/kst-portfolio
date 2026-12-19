@@ -53,14 +53,9 @@ export const TimelineItem = ({
           {description}
         </p>
         
-        <ul className="space-y-1">
-          {highlights.map((highlight, index) => (
-            <li 
-              key={index}
-              className="flex items-start gap-2 text-sm text-muted-foreground
-                         animate-fade-in opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-              style={{ animationDelay: `${index * 200}ms` }}
-            >
+        <ul className="space-y-3">
+          {highlights.map((highlight) => (
+            <li key={highlight} className="flex items-start gap-3 text-muted-foreground leading-relaxed">
               <span className="w-1.5 h-1.5 bg-primary rounded-full mt-2 flex-shrink-0" />
               {highlight}
             </li>
