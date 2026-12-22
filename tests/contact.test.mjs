@@ -73,7 +73,7 @@ test("one verified submission sends one message to the fixed inbox, even across 
   assert.deepEqual(await response.json(), { ok: true });
   assert.equal(network.mock.callCount(), 3);
   assert.equal(sent.length, 1);
-  assert.equal(sent[0].to, "poemvibesstore@gmail.com");
+  assert.equal(sent[0].to, "hninkabyarlwinn@gmail.com");
   assert.equal(sent[0].replyTo, visitor.email);
   assert.equal(sent[0].subject, "Portfolio inquiry from Visitor");
   assert.ok(sent[0].body.includes(visitor.message));

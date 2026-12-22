@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Activity, Award, GraduationCap, Headset, Languages, Network, Router, Users } from "lucide-react";
 import { ParticleBackground } from "@/components/ParticleBackground";
 import { ProfileSection } from "@/components/ProfileSection";
+import { ProjectCard } from "@/components/ProjectCard";
 import { SkillCard } from "@/components/SkillCard";
 import { TimelineItem } from "@/components/TimelineItem";
 import { ContactForm } from "@/components/ContactForm";
@@ -107,6 +108,23 @@ const Index = () => {
 
           <ScrollReveal direction="left">
             <TimelineItem {...experience} isActive />
+          </ScrollReveal>
+        </div>
+      </section>
+
+      <section id="projects" aria-labelledby="projects-title" className="px-5 pt-12 sm:px-8 md:pt-20">
+        <div className="mx-auto max-w-5xl">
+          <ScrollReveal>
+            <h2
+              id="projects-title"
+              className="mx-auto mb-6 w-fit bg-gradient-to-r from-primary to-accent bg-clip-text
+                         pb-1 text-center text-4xl font-bold tracking-tight text-transparent md:mb-10 md:text-5xl"
+            >
+              Projects
+            </h2>
+          </ScrollReveal>
+          <ScrollReveal>
+            <ProjectCard />
           </ScrollReveal>
         </div>
       </section>

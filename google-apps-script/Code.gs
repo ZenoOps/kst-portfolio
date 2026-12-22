@@ -1,6 +1,6 @@
 // Deploy as a web app that runs as the script owner. Only the Pages Function
 // and this script's properties should have the shared CONTACT_SECRET.
-const RECIPIENT = "poemvibesstore@gmail.com";
+const RECIPIENT = "hninkabyarlwinn@gmail.com";
 
 function jsonResponse(result) {
   return ContentService.createTextOutput(JSON.stringify(result))
