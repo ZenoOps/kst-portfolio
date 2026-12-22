@@ -121,6 +121,12 @@ All colors MUST be HSL.
 }
 
 @layer components {
+  /* Keep descenders inside the gradient's painted area, including on wrapped lines. */
+  :is(h1, h2, h3).bg-clip-text {
+    line-height: 1.25;
+    padding-bottom: 0.1em;
+  }
+
   /* Floating animations */
   .float {
     animation: var(--animation-float);

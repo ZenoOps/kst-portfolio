@@ -7,7 +7,7 @@ import { ContactForm } from "@/components/ContactForm";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { Card, CardContent } from "@/components/ui/card";
 import { useEffect, useState } from "react";
-import { Award, Trophy, Star, Briefcase } from "lucide-react";
+import { Award, Trophy, Star, Briefcase, Cloud, Workflow } from "lucide-react";
 
 const Index = () => {
   const [mounted, setMounted] = useState(false);
@@ -19,16 +19,26 @@ const Index = () => {
   const projects = [
     {
       title: "Portfolio in the Cloud",
-      description: "This project showcases my personal portfolio, built with HTML, CSS, and hosted on AWS Amplify. Out of others AWS Amplify offers the easiest way to host a web application with minimal configuration.",
-      techStack: ["AWS Amplify", "Route 53", "Lambda", "SNS"],
-      liveUrl: "/portfolio-in-the-cloud.png",
+      icon: Cloud,
+      description: "I hosted my portfolio on AWS Amplify with Route 53 for DNS. Lambda and Amazon SNS sent contact form notifications by email.",
+      diagram: {
+        src: "/portfolio-in-the-cloud.png",
+        alt: "GitHub deploys the portfolio to AWS Amplify. Route 53 handles DNS, and the contact form triggers Lambda to notify an SNS subscriber.",
+        width: 906,
+        height: 463,
+      },
       githubUrl: "https://github.com/ZenoOps/kst-portfolio"
     },
     {
       title: "CI/CD on AWS",
-      description: "A deployment of a CI/CD pipeline by using the AWS service with traditional approach. It automated the build and deployment process of containerized applications whenever the webhook triggered the pipeline.",
-      techStack: ["AWS CodePipeline", "CodeBuild", "ECS", "CloudFormation", "Docker"],
-      liveUrl: "/CI-CD-on-AWS.png",
+      icon: Workflow,
+      description: "I used CodePipeline, CodeBuild and CloudFormation to automate Docker builds and deployments to Amazon ECS from GitHub.",
+      diagram: {
+        src: "/CI-CD-on-AWS.png",
+        alt: "GitHub triggers CodePipeline and CodeBuild. Amazon ECR stores the images for frontend and backend services running on ECS with Fargate.",
+        width: 1432,
+        height: 621,
+      },
       githubUrl: "https://github.com/ZenoOps/CI-CD_lab"
     }
   ];
@@ -140,19 +150,21 @@ const Index = () => {
       </section>
 
       {/* Projects Section */}
-      <section className="py-12 px-8">
-        <div className="max-w-6xl mx-auto space-y-12">
+      <section id="projects" aria-labelledby="projects-title" className="px-5 py-12 sm:px-8 md:py-20">
+        <div className="mx-auto max-w-5xl">
           <ScrollReveal>
-            <h2 className="text-4xl md:text-5xl md:leading-[3] font-bold text-center mb-16
-                        bg-gradient-to-r from-primary via-accent to-primary 
-                        bg-clip-text text-transparent">
-                Projects
+            <h2
+              id="projects-title"
+              className="mx-auto mb-6 w-fit bg-gradient-to-r from-primary to-accent bg-clip-text
+                         text-center text-4xl font-bold tracking-tight text-transparent md:mb-10 md:text-5xl"
+            >
+              Projects
             </h2>
           </ScrollReveal>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {projects.map((project, index) => (
-              <ScrollReveal key={index} delay={index * 200} direction="up">
+
+          <div className="space-y-8">
+            {projects.map((project) => (
+              <ScrollReveal key={project.title}>
                 <ProjectCard {...project} />
               </ScrollReveal>
             ))}

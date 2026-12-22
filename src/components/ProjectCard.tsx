@@ -1,86 +1,53 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { AnimatedButton } from "./AnimatedButton";
-import { ExternalLink, Github } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { ArrowUpRight, Github, type LucideIcon } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 interface ProjectCardProps {
   title: string;
+  icon: LucideIcon;
   description: string;
-  techStack: string[];
-  liveUrl?: string;
-  githubUrl?: string;
-  className?: string;
+  githubUrl: string;
+  diagram: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
 }
 
-export const ProjectCard = ({ 
-  title, 
-  description, 
-  techStack, 
-  liveUrl, 
-  githubUrl,
-  className 
-}: ProjectCardProps) => {
-  return (
-    <Card className={cn(
-      "group relative overflow-hidden border-border/20 bg-card/80 backdrop-blur-sm",
-      "hover:border-primary/30 transition-all duration-500 hover:shadow-2xl hover:shadow-primary/10",
-      "hover:-translate-y-2 transform-gpu",
-      className
-    )}>
-      {/* Animated gradient border */}
-      <div className="absolute inset-0 bg-gradient-to-r from-primary/20 via-accent/20 to-primary/20 
-                      opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10 blur-xl" />
-      
-      <CardHeader className="relative z-10">
-        <CardTitle className="text-xl font-bold group-hover:text-primary transition-colors duration-300">
+const projectAction = "h-11 rounded-xl bg-gradient-to-r px-3 sm:px-4 font-semibold " +
+  "shadow-[0_0_18px] transition-shadow hover:brightness-110";
+
+export const ProjectCard = ({ title, icon: Icon, description, githubUrl, diagram }: ProjectCardProps) => (
+  <article className="rounded-2xl border border-white/10 bg-card/90 p-4 shadow-xl sm:rounded-[20px] sm:p-7">
+    <div className="mb-5 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+      <div className="max-w-2xl">
+        <h3 className="flex items-center gap-3 text-xl font-bold tracking-tight sm:text-2xl">
+          <Icon className="shrink-0 text-primary" aria-hidden="true" />
           {title}
-        </CardTitle>
-        <CardDescription className="text-muted-foreground leading-relaxed">
-          {description}
-        </CardDescription>
-      </CardHeader>
-      
-      <CardContent className="space-y-6">
-        {/* Tech Stack */}
-        <div className="flex flex-wrap gap-2">
-          {techStack.map((tech, index) => (
-            <Badge 
-              key={index} 
-              variant="secondary" 
-              className="text-xs hover:bg-primary/20 transition-colors duration-300
-                         animate-fade-in"
-              style={{ animationDelay: `${index * 100}ms` }}
-            >
-              {tech}
-            </Badge>
-          ))}
-        </div>
-        
-        {/* Action Buttons */}
-        <div className="flex gap-3 pt-2">
-          {liveUrl && (
-            <AnimatedButton 
-              variant="hero" 
-              onClick={() => window.open(liveUrl, '_blank')}
-              className="flex-1 text-sm"
-            >
-              <ExternalLink size={16} />
-              View Project
-            </AnimatedButton>
-          )}
-          {githubUrl && (
-            <AnimatedButton 
-              variant="hero" 
-              onClick={() => window.open(githubUrl, '_blank')}
-              className="flex-1 text-sm"
-            >
-              <Github size={16} />
-              Source Code
-            </AnimatedButton>
-          )}
-        </div>
-      </CardContent>
-    </Card>
-  );
-};
+        </h3>
+        <p className="mt-2 text-sm leading-relaxed text-slate-300 sm:text-base">{description}</p>
+      </div>
+      <div className="flex flex-col gap-3 min-[380px]:flex-row lg:shrink-0">
+        <Button asChild className={`${projectAction} from-sky-300 to-purple-300 shadow-sky-400/25 hover:shadow-sky-400/45`}>
+          <a href={githubUrl} target="_blank" rel="noopener noreferrer" aria-label={`Source code for ${title}`}>
+            <Github aria-hidden="true" />
+            Source code
+          </a>
+        </Button>
+        <Button asChild className={`${projectAction} from-emerald-300 to-teal-400 shadow-emerald-400/25 hover:shadow-emerald-400/45`}>
+          <a href={diagram.src} target="_blank" rel="noopener noreferrer" aria-label={`Full diagram for ${title}`}>
+            Full diagram <ArrowUpRight aria-hidden="true" />
+          </a>
+        </Button>
+      </div>
+    </div>
+    <a
+      href={diagram.src}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="block cursor-zoom-in overflow-hidden rounded-xl focus-visible:outline focus-visible:outline-primary"
+    >
+      <img {...diagram} loading="lazy" className="w-full" />
+    </a>
+  </article>
+);
