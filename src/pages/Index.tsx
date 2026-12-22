@@ -5,8 +5,7 @@ import { SkillCard } from "@/components/SkillCard";
 import { TimelineItem } from "@/components/TimelineItem";
 import { ContactForm } from "@/components/ContactForm";
 import { ScrollReveal } from "@/components/ScrollReveal";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
 import { useEffect, useState } from "react";
 import { Award, Trophy, Star, Briefcase } from "lucide-react";
 
@@ -31,39 +30,6 @@ const Index = () => {
       techStack: ["AWS CodePipeline", "CodeBuild", "ECS", "CloudFormation", "Docker"],
       liveUrl: "/CI-CD-on-AWS.png",
       githubUrl: "https://github.com/ZenoOps/CI-CD_lab"
-    }
-  ];
-
-  const skillCategories = [
-    {
-      category: "Networking",
-      skills: ["CCNA", "CCNP", "Mikrotik", "Huawei U2000"],
-      color: "orange" as const
-    },
-    {
-      category: "Containerization",
-      skills: ["Docker", "ECS"],
-      color: "purple" as const
-    },
-    {
-      category: "VCS",
-      skills: ["Git", "AWS Code Commit"],
-      color: "blue" as const
-    },
-    {
-      category: "AWS Dev Tools",
-      skills: ["CodeBuild", "CodeDeploy", "CodePipeline"],
-      color: "orange" as const
-    },
-    {
-      category: "IaC",
-      skills: ["CloudFormation", "Terraform", "Ansible"],
-      color: "cyan" as const
-    },
-    {
-      category: "AWS Networking",
-      skills: ["VPC", "CloudFront", "Route 53"],
-      color: "blue" as const
     }
   ];
 
@@ -216,24 +182,20 @@ const Index = () => {
       </section>
 
       {/* Skills Section */}
-      <section className="py-20 px-8">
-        <div className="max-w-6xl mx-auto">
+      <section id="skills" aria-labelledby="skills-title" className="px-5 py-12 sm:px-8 md:py-20">
+        <div className="mx-auto max-w-5xl">
           <ScrollReveal>
-            <h2 className="text-4xl md:text-5xl font-bold text-center mb-16 
-                          bg-gradient-to-r from-primary via-accent to-primary 
-                          bg-clip-text text-transparent">
+            <h2
+              id="skills-title"
+              className="mx-auto mb-6 w-fit bg-gradient-to-r from-primary to-accent bg-clip-text
+                         text-4xl font-bold tracking-tight text-transparent md:mb-10 md:text-5xl"
+            >
               Skills
             </h2>
           </ScrollReveal>
-          
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12 place-items-stretch">
-
-            {skillCategories.map((skill, index) => (
-              <ScrollReveal key={index} delay={index * 100} direction="scale">
-                <SkillCard {...skill} className="h-full" />
-              </ScrollReveal>
-            ))}
-          </div>
+          <ScrollReveal>
+            <SkillCard />
+          </ScrollReveal>
         </div>
       </section>
 

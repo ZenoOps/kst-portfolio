@@ -1,51 +1,87 @@
-import { Badge } from "@/components/ui/badge";
-import { cn } from "@/lib/utils";
+import { ArrowUpRight, Boxes, Cloud, CodeXml, Network, Workflow } from "lucide-react";
 
-interface SkillCardProps {
-  category: string;
-  skills: string[];
-  color: "orange" | "cyan" | "green" | "purple" | "blue";
-  className?: string;
-}
+// Placeholder content for the layout preview, based on the existing portfolio.
+const skillGroups = [
+  {
+    title: "CI/CD & source control",
+    icon: Workflow,
+    tools: ["Git", "AWS CodeCommit", "CodeBuild", "CodePipeline", "CodeDeploy"],
+  },
+  {
+    title: "Infrastructure & automation",
+    icon: CodeXml,
+    tools: ["Terraform", "CloudFormation", "Ansible"],
+  },
+  {
+    title: "Containers",
+    icon: Boxes,
+    tools: ["Docker", "Amazon ECS"],
+  },
+  {
+    title: "AWS networking",
+    icon: Cloud,
+    tools: ["Amazon VPC", "Route 53", "CloudFront"],
+  },
+  {
+    title: "Network engineering",
+    icon: Network,
+    tools: ["MikroTik", "Huawei U2000", "CCNA", "CCNP"],
+  },
+];
 
-const colorVariants = {
-  orange: "border-orange-500/30 bg-orange-500/5 hover:bg-orange-500/10",
-  cyan: "border-cyan-500/30 bg-cyan-500/5 hover:bg-cyan-500/10", 
-  green: "border-green-500/30 bg-green-500/5 hover:bg-green-500/10",
-  purple: "border-purple-500/30 bg-purple-500/5 hover:bg-purple-500/10",
-  blue: "border-blue-500/30 bg-blue-500/5 hover:bg-blue-500/10"
+const projectExample = {
+  title: "CI/CD on AWS",
+  summary: "A pipeline builds Docker images and deploys them to Amazon ECS.",
+  url: "https://github.com/ZenoOps/CI-CD_lab",
 };
 
-export const SkillCard = ({ category, skills, color, className }: SkillCardProps) => {
-  return (
-    <div className={cn(
-      "group relative p-6 rounded-2xl border backdrop-blur-sm transition-all duration-500",
-      "hover:scale-105 hover:shadow-2xl transform-gpu",
-      colorVariants[color],
-      className
-    )}>
-      {/* Animated glow effect */}
-      <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10 blur-xl"
-           style={{ backgroundColor: `var(--${color}-500)`, opacity: '0.1' }} />
-      
-      <h3 className="text-lg font-bold mb-4 text-foreground group-hover:scale-110 transition-transform duration-300">
-        {category}
-      </h3>
-      
-      <div className="space-y-2">
-        {skills.map((skill, index) => (
-          <Badge 
-            key={index}
-            variant="outline" 
-            className="w-full justify-start text-sm py-2 px-3 border-border/30
-                       hover:border-primary/50 hover:bg-primary/10 transition-all duration-300
-                       animate-fade-in"
-            style={{ animationDelay: `${index * 150}ms` }}
-          >
-            {skill}
-          </Badge>
-        ))}
+export const SkillCard = () => (
+  <div className="overflow-hidden rounded-2xl border border-white/10 bg-card/90 shadow-xl sm:rounded-[20px]">
+    <dl className="divide-y divide-white/10 px-4 sm:px-8">
+      {skillGroups.map(({ title, icon: Icon, tools }) => (
+        <div
+          key={title}
+          className="grid items-center gap-2.5 py-4 lg:min-h-20 lg:grid-cols-[32%_1fr] lg:gap-4 lg:py-5"
+        >
+          <dt className="flex items-center gap-2.5 font-semibold tracking-tight sm:gap-4 sm:text-[17px]">
+            <Icon aria-hidden="true" size={22} strokeWidth={1.75} className="shrink-0 text-primary" />
+            {title}
+          </dt>
+          <dd>
+            <ul className="flex flex-wrap items-center gap-1.5 text-sm text-slate-300 lg:gap-x-4 lg:text-[15px]">
+              {tools.map((tool) => (
+                <li
+                  key={tool}
+                  className="inline-flex items-center rounded-md bg-white/5 px-2 py-1
+                             lg:bg-transparent lg:p-0 lg:after:ml-4 lg:after:size-[3px]
+                             lg:after:rounded-full lg:after:bg-slate-500 lg:last:after:hidden"
+                >
+                  {tool}
+                </li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+      ))}
+    </dl>
+    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10
+                    bg-gradient-to-r from-primary/[0.07] to-accent/[0.07] p-4 sm:px-8 sm:py-5">
+      <div>
+        <p className="mb-1 text-[11px] font-bold uppercase tracking-[0.15em] text-sky-300">
+          Project example
+        </p>
+        <p className="text-[15px] text-slate-200">{projectExample.summary}</p>
       </div>
+      <a
+        href={projectExample.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center gap-1.5 rounded-sm text-[15px] font-semibold text-purple-300
+                   underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-primary"
+      >
+        {projectExample.title}
+        <ArrowUpRight aria-hidden="true" size={18} />
+      </a>
     </div>
-  );
-};
+  </div>
+);

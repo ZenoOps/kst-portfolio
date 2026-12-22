@@ -1,8 +1,7 @@
 import { AnimatedButton } from "./AnimatedButton";
 import { SocialIcon } from "./SocialIcon";
-import { Github, Linkedin, Mail, Download, ExternalLink } from "lucide-react";
+import { Github, Download } from "lucide-react";
 import profilePhoto from "@/assets/profile-photo.jpg";
-import { contactEmail } from "@/lib/profile";
 
 export const ProfileSection = () => {
   return (
@@ -51,24 +50,11 @@ export const ProfileSection = () => {
         </div>
       </div>
 
-      {/* Social Links */}
-      <div className="flex gap-6">
-        <SocialIcon
-          href="https://github.com/ZenoOps"
-          icon={<Github size={24} />}
-          label="GitHub"
-        />
-        <SocialIcon
-          href="https://www.linkedin.com/in/kyaw-soe-thet"
-          icon={<Linkedin size={24} />}
-          label="LinkedIn"
-        />
-        <SocialIcon
-          href={`mailto:${contactEmail}`}
-          icon={<Mail size={24} />}
-          label="Email"
-        />
-      </div>
+      <SocialIcon
+        href="https://github.com/ZenoOps"
+        icon={<Github size={24} />}
+        label="GitHub"
+      />
 
       {/* Action Buttons */}
       <div className="flex flex-col sm:flex-row gap-4 pt-8">
