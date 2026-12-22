@@ -1,4 +1,4 @@
-# Hnin Kabyar Lwin | Junior Network Engineer
+# Hnin Ka Byar Lwin | Junior Network Engineer
 
 Hnin’s portfolio covers her work at Horizon Telecom International Company Limited, networking skills, education and languages. It uses React, TypeScript, Vite, Tailwind CSS and shadcn/ui.
 

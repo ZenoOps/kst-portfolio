@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Award, GraduationCap } from "lucide-react";
+import { Activity, Award, GraduationCap, Headset, Languages, Network, Router, Users } from "lucide-react";
 import { ParticleBackground } from "@/components/ParticleBackground";
 import { ProfileSection } from "@/components/ProfileSection";
 import { SkillCard } from "@/components/SkillCard";
@@ -26,32 +26,32 @@ const skillCategories = [
   {
     category: "Routing & Switching",
     skills: ["VLAN configuration", "Subnetting", "Basic OSPF"],
-    color: "orange" as const
+    icon: Network
   },
   {
     category: "Network Monitoring",
     skills: ["ZTE U2000", "Netnumen NMS", "Alarm management"],
-    color: "purple" as const
+    icon: Activity
   },
   {
     category: "ISP Operations",
     skills: ["FTTH provisioning", "Service activation", "Network ID configuration"],
-    color: "blue" as const
+    icon: Router
   },
   {
     category: "Ticketing & Support",
     skills: ["Attribute tickets", "Helpdesk support", "Incident troubleshooting"],
-    color: "cyan" as const
+    icon: Headset
   },
   {
     category: "Field Coordination",
     skills: ["Onsite team coordination", "Equipment readiness checks", "Technical documentation"],
-    color: "green" as const
+    icon: Users
   },
   {
     category: "Languages",
     skills: ["Burmese", "English", "French"],
-    color: "purple" as const
+    icon: Languages
   }
 ];
 
@@ -111,23 +111,21 @@ const Index = () => {
         </div>
       </section>
 
-      <section className="py-20 px-5 sm:px-8">
-        <div className="max-w-6xl mx-auto">
+      <section id="skills" aria-labelledby="skills-title" className="px-5 py-12 sm:px-8 md:py-20">
+        <div className="mx-auto max-w-5xl">
           <ScrollReveal>
-            <h2 className="text-4xl md:text-5xl font-bold text-center mb-12 pb-2
-                          bg-gradient-to-r from-primary via-accent to-primary
-                          bg-clip-text text-transparent">
+            <h2
+              id="skills-title"
+              className="mx-auto mb-6 w-fit bg-gradient-to-r from-primary to-accent bg-clip-text
+                         text-center text-4xl font-bold tracking-tight text-transparent md:mb-10 md:text-5xl"
+            >
               Skills &amp; Languages
             </h2>
           </ScrollReveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12">
-            {skillCategories.map((skill, index) => (
-              <ScrollReveal key={skill.category} delay={index * 100} direction="scale">
-                <SkillCard {...skill} className="h-full" />
-              </ScrollReveal>
-            ))}
-          </div>
+          <ScrollReveal>
+            <SkillCard categories={skillCategories} />
+          </ScrollReveal>
         </div>
       </section>
 
