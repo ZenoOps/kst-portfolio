@@ -99,7 +99,7 @@ const Index = () => {
       <section className="py-20 px-5 sm:px-8 bg-background/50">
         <div className="max-w-4xl mx-auto">
           <ScrollReveal>
-            <h2 className="text-4xl md:text-5xl font-bold text-center mb-12 pb-2
+            <h2 className="text-4xl md:text-5xl font-bold text-center mb-12
                           bg-gradient-to-r from-primary via-accent to-primary
                           bg-clip-text text-transparent">
               Experience
@@ -118,7 +118,7 @@ const Index = () => {
             <h2
               id="projects-title"
               className="mx-auto mb-6 w-fit bg-gradient-to-r from-primary to-accent bg-clip-text
-                         pb-1 text-center text-4xl font-bold tracking-tight text-transparent md:mb-10 md:text-5xl"
+                         text-center text-4xl font-bold tracking-tight text-transparent md:mb-10 md:text-5xl"
             >
               Projects
             </h2>
@@ -150,7 +150,7 @@ const Index = () => {
       <section className="py-20 px-5 sm:px-8 bg-background/50">
         <div className="max-w-4xl mx-auto">
           <ScrollReveal>
-            <h2 className="text-4xl md:text-5xl font-bold text-center mb-12 pb-2
+            <h2 className="text-4xl md:text-5xl font-bold text-center mb-12
                           bg-gradient-to-r from-primary via-accent to-primary
                           bg-clip-text text-transparent">
               Education &amp; Training
