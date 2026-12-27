@@ -7,7 +7,7 @@ import { ContactForm } from "@/components/ContactForm";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { Card, CardContent } from "@/components/ui/card";
 import { useEffect, useState } from "react";
-import { Award, Trophy, Star, Briefcase, Cloud, Workflow } from "lucide-react";
+import { Award, Trophy, Star, Briefcase, Boxes, Cloud, Workflow } from "lucide-react";
 
 const Index = () => {
   const [mounted, setMounted] = useState(false);
@@ -17,6 +17,18 @@ const Index = () => {
   }, []);
 
   const projects = [
+    {
+      title: "AWS ECS Fargate Platform",
+      icon: Boxes,
+      description: "I used Terraform to build a container platform across two Availability Zones. GitHub Actions automates blue-green deployments, and SigNoz collects logs, metrics and traces.",
+      diagram: {
+        src: "/aws-ecs-fargate-platform.png",
+        alt: "An Application Load Balancer routes requests to private ECS Fargate services backed by PostgreSQL and Valkey. A peered VPC hosts OpenTelemetry and SigNoz.",
+        width: 4360,
+        height: 2240,
+      },
+      githubUrl: "https://github.com/ZenoOps/aws-ecs-fargate-platform"
+    },
     {
       title: "Portfolio in the Cloud",
       icon: Cloud,
